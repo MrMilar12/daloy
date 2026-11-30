@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Finish account setup | DALOY</title>
+    <link rel="icon" type="image/png" href="<?=e(asset_url('daloy-emblem.png'))?>">
     <link rel="stylesheet" href="<?=e(asset_url('app.css'))?>">
     <script src="<?=e(asset_url('app.js'))?>" defer></script>
 </head>
 <body class="activation-body" data-page="activate">
     <header class="activation-header">
-        <div class="brand"><span class="brand-mark">D+</span><span>DALOY<small>NURSING WORKFORCE</small></span></div>
+        <div class="brand"><img class="brand-emblem" src="<?=e(asset_url('daloy-emblem.png'))?>" alt="" width="44" height="44"><span>DALOY<small>NURSING WORKFORCE</small></span></div>
         <div class="top-actions">
             <button class="theme-toggle icon-button" type="button" aria-label="Toggle color theme">◐</button>
             <form method="post" action="?page=activate">

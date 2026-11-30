@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="<?=e(csrf_token())?>"><title><?=e(ucwords(str_replace('_',' ',$page)))?> · DALOY</title><link rel="stylesheet" href="<?=e(asset_url('app.css'))?>"><script src="<?=e(asset_url('app.js'))?>" defer></script></head><body data-page="<?=e($page)?>">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="<?=e(csrf_token())?>"><title><?=e(ucwords(str_replace('_',' ',$page)))?> · DALOY</title><link rel="icon" type="image/png" href="<?=e(asset_url('daloy-emblem.png'))?>"><link rel="stylesheet" href="<?=e(asset_url('app.css'))?>"><script src="<?=e(asset_url('app.js'))?>" defer></script></head><body data-page="<?=e($page)?>">
 <?php $labels=['dashboard'=>$service->manager()?'Overview':'Home','schedule'=>$service->manager()?'Master schedule':'My schedule','calendar'=>'Calendar','nurses'=>'Nursing personnel','locations'=>'Schools & locations','deployment'=>'Deployment center','deployment-history'=>'Assignment history','activities'=>'Activities & events','availability'=>'Availability','leave'=>'Leave & unavailability','reports'=>'Reports','notifications'=>'Notifications','profile'=>'My profile','users'=>'User accounts','configuration'=>'Configuration','audit'=>'Audit trail','settings'=>'Settings','admin-guide'=>'How to use DALOY']; $unread=$db->one('SELECT COUNT(*) n FROM notifications WHERE user_id=? AND read_at IS NULL',[$user['id']])['n']; ?>
 <?php
 $navigationGroups = [
@@ -11,7 +11,7 @@ $navigationGroups = [
 $labels['memo-acknowledgments'] = 'Memo acknowledgments';
 ?>
 <aside class="sidebar" id="sidebar">
-    <a class="brand" href="./"><span class="brand-mark">D+</span><span>DALOY<small>NURSING WORKFORCE</small></span></a>
+    <a class="brand" href="./"><img class="brand-emblem" src="<?=e(asset_url('daloy-emblem.png'))?>" alt="" width="44" height="44"><span>DALOY<small>NURSING WORKFORCE</small></span></a>
     <nav class="sidebar-tree" aria-label="Main navigation">
         <a class="sidebar-leaf<?=$page==='dashboard'?' active':''?>" href="?page=dashboard" <?=$page==='dashboard'?'aria-current="page"':''?>>
             <span class="sidebar-branch-icon"><?=icon('dashboard')?></span><span><?=e($labels['dashboard'])?></span>
